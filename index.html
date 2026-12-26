@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phishing Awareness Training</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#172033;background:#f3f6fb}
+body{margin:0}.wrap{max-width:900px;margin:32px auto;padding:20px}
+header{background:#102a43;color:white;padding:28px;border-radius:16px}
+section{background:white;margin:18px 0;padding:22px;border-radius:14px;box-shadow:0 3px 14px #102a4310}
+h1{margin-top:0}h2{color:#145da0}.tag{display:inline-block;background:#e8f2ff;padding:5px 9px;border-radius:20px}
+.example{border:1px solid #d7dfeb;border-radius:10px;padding:14px;margin:12px 0;background:#fafcff}
+button{background:#145da0;color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}
+button:hover{background:#0c477c}.answer{padding:10px;margin:8px 0;border:1px solid #d7dfeb;border-radius:8px;cursor:pointer}
+.answer:hover{background:#eef6ff}.good{color:#087443;font-weight:bold}.bad{color:#b42318;font-weight:bold}
+small{color:#526174}
+</style></head>
+<body><main class="wrap">
+<header><span class="tag">Cyber Security Training</span><h1>Recognize. Verify. Report.</h1>
+<p>Phishing awareness: identify suspicious messages, fake websites, and social-engineering attempts.</p></header>
+
+<section><h2>1. What is phishing?</h2>
+<p>Phishing is a social-engineering attack in which an attacker impersonates a trusted person or organization to trick someone into revealing information, opening a malicious attachment, or visiting a fraudulent website.</p>
+</section>
+
+<section><h2>2. Warning signs in emails and messages</h2>
+<ul>
+<li><b>Unexpected urgency:</b> “Your account will be closed in 10 minutes.”</li>
+<li><b>Suspicious sender:</b> a display name looks familiar but the full email address is unusual.</li>
+<li><b>Unexpected links:</b> the visible text and actual destination do not match.</li>
+<li><b>Requests for secrets:</b> passwords, one-time passcodes, payment details, or recovery codes.</li>
+<li><b>Unexpected attachments:</b> especially files you were not expecting.</li>
+<li><b>Unusual language or context:</b> a message does not fit the sender's normal style or request.</li>
+</ul>
+</section>
+
+<section><h2>3. Fake website checks</h2>
+<ul>
+<li>Read the domain carefully; look for misspellings and extra words.</li>
+<li>HTTPS / a padlock encrypts the connection but does <b>not</b> prove a site is genuine.</li>
+<li>Do not sign in from an email link. Open the official app or type the known address yourself.</li>
+<li>Be cautious of look-alike domains and shortened URLs.</li>
+<li>Never share an OTP or password with someone who contacts you unexpectedly.</li>
+</ul></section>
+
+<section><h2>4. Social-engineering tactics</h2>
+<p><b>Impersonation:</b> pretending to be IT support, a bank, a manager, or a delivery company.</p>
+<p><b>Fear and urgency:</b> pressuring a person to act before checking.</p>
+<p><b>Authority:</b> claiming that a senior person has ordered an unusual payment.</p>
+<p><b>Curiosity or reward:</b> offering a surprise prize or an alarming document.</p>
+<p><b>Tailgating / pretexting:</b> inventing a believable reason to obtain access or information.</p>
+</section>
+
+<section><h2>5. Example phishing message</h2>
+<div class="example"><b>Subject:</b> Immediate action required — mailbox storage<br>
+<b>From:</b> IT Helpdesk &lt;helpdesk.example@unrelated-mail.test&gt;<br><br>
+Your mailbox will be disabled today. Sign in using the link below to keep your account active.<br>
+<button type="button" onclick="alert('Training example: do not click links in unexpected messages. Verify through your organization’s official IT channel.')">Example link (training only)</button>
+<p><small>Red flags: unexpected urgency, questionable sender domain, and a sign-in request through a message link.</small></p></div>
+<p>This is a fictional training example, not a real campaign or real website.</p>
+</section>
+
+<section><h2>6. Best practices</h2>
+<ol>
+<li>Pause and verify unexpected requests using a separate trusted channel.</li>
+<li>Use a password manager and unique passwords.</li>
+<li>Enable multi-factor authentication (MFA).</li>
+<li>Keep your browser, operating system, and security software updated.</li>
+<li>Report suspicious messages to your organization's IT/security team.</li>
+<li>If you entered credentials, change the password using the official site, revoke active sessions if possible, and notify IT immediately.</li>
+</ol></section>
+
+<section id="quiz"><h2>7. Knowledge check</h2><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p><p id="score"></p><button id="next" type="button">Next question</button></section>
+<section><h2>Conclusion</h2><p>Stop, inspect, verify, and report. A few seconds of checking can prevent account compromise and financial loss.</p></section>
+</main>
+<script>
+const qs=[
+{q:"An email says your account will be closed unless you sign in immediately. What should you do?",a:["Click the link quickly","Open the official app/site independently and verify","Reply with your password"],c:1,e:"Urgency is a common pressure tactic. Verify through a trusted route."},
+{q:"Does the padlock / HTTPS symbol guarantee that a website is legitimate?",a:["Yes, always","No. It indicates an encrypted connection, not the site's honesty","Only on mobile"],c:1,e:"A phishing website can also use HTTPS."},
+{q:"A caller claiming to be IT asks for your OTP. What is safest?",a:["Share it to prove identity","Read only the first half","Do not share it; contact IT through a known channel"],c:2,e:"Never disclose passwords or one-time passcodes to an unexpected caller."},
+{q:"What should you do with an unexpected attachment?",a:["Open it to see what it is","Verify with the sender through a separate channel","Forward it to friends"],c:1,e:"Unexpected attachments should be verified before opening."},
+{q:"You entered your password on a suspected fake site. What next?",a:["Ignore it","Change it through the official site and report it to IT","Send the password to the sender"],c:1,e:"Act promptly: change credentials, revoke sessions if available, and report."}
+];
+let i=0,score=0,answered=false;
+function render(){answered=false;document.getElementById("question").textContent=(i+1)+". "+qs[i].q;
+const box=document.getElementById("answers");box.innerHTML="";
+qs[i].a.forEach((v,n)=>{const b=document.createElement("button");b.className="answer";b.textContent=v;b.style.display="block";b.style.width="100%";b.style.textAlign="left";b.onclick=()=>choose(n);box.appendChild(b)});
+document.getElementById("feedback").textContent="";document.getElementById("score").textContent="Score: "+score+"/"+qs.length;
+document.getElementById("next").textContent=i===qs.length-1?"Show result":"Next question";}
+function choose(n){if(answered)return;answered=true;const ok=n===qs[i].c;if(ok)score++;const f=document.getElementById("feedback");f.textContent=(ok?"Correct. ":"Not quite. ")+qs[i].e;f.className=ok?"good":"bad";document.getElementById("score").textContent="Score: "+score+"/"+qs.length;}
+document.getElementById("next").onclick=()=>{if(!answered){document.getElementById("feedback").textContent="Choose an answer first.";return}
+if(i<qs.length-1){i++;render()}else{document.getElementById("quiz").innerHTML="<h2>Quiz complete</h2><p>Your score: <b>"+score+"/"+qs.length+"</b></p><p>"+(score>=4?"Great work!":"Review the guidance and try again.")+"</p><button onclick='location.reload()'>Restart quiz</button>"}};
+render();
+</script></body></html>
